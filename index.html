@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<script>try{if(localStorage.look==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Law, from zero</title>
+<meta name="description" content="The US Constitution, federal immigration law and California, in the order to read them. A student visa case from the I-20 to the green card.">
+<meta name="theme-color" content="#0f1013">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600&family=Fira+Code:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="top"><a class="brand" href="#">Law, from zero <span>US immigration</span></a>
+<nav id="nav" aria-label="Sections"><a class="hl" href="#plan">The 12 weeks</a><a href="#p1">Constitution</a><a href="#p2">Immigration</a><a href="#p3">Students</a><a href="#p4">California</a><a href="#watch">Watch</a></nav>
+<button id="mb" class="ic mb" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button id="th" class="ic" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></g><path class="moon" d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg></button>
+</div>
+
+<main id="main">
+<section class="w hero" aria-labelledby="t1">
+ <header><h1 id="t1">Law, from zero: the US Constitution, immigration, and California</h1><p>One student's road from the I-20 to a US passport, and every agency that holds the file on the way.</p></header>
+ <div class="loom" id="loom">
+  <div class="rows" id="rows"></div>
+  <div class="hand" id="hand" hidden><b id="handyr">Year 0</b></div>
+ </div>
+ <div class="axis" id="axis" aria-hidden="true"></div>
+ <input id="scrub" class="scrub" type="range" min="0" max="250" step="1" value="0" aria-label="Years since the I-20">
+ <div class="now"><button id="play" class="rnd" aria-label="Play the 25 years" title="Play the 25 years"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8 5.2v13.6L19 12z"/><path class="b" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+  <div><b id="nyr">Year 0</b><span id="nst">Press play, or point at a bar</span></div>
+  <p id="nev" aria-live="polite">An Indian student, EB-2, on the November 2026 Visa Bulletin. The years are one likely path, not a promise.</p></div>
+ <div class="keys" id="keys"></div>
+</section>
+
+<section class="w intro">
+ <p>This is a map of US law for someone who wants to practise student immigration in California. It shows <a href="#p0">where each rule lives</a>, <a href="#p3">the F-1 line from the I-20 to the green card</a>, <a href="#moved">six rules that moved in 2025 and 2026</a>, and <a href="#doors">five doors into the California bar</a>.</p>
+ <div class="go"><a class="btn solid" href="#plan">Start the twelve weeks</a><a class="btn" href="#letter">Read the letter first</a>
+ <details class="more"><summary class="btn">Everything on this page</summary><div>
+  <b>Before you start</b><a href="#letter">A letter</a><a href="#watchv">Three short videos</a>
+  <b>0. The one idea</b><a href="#p0">Immigration is federal, your life is state</a><a href="#map">The layer map</a><a href="#thumb">Three rules for the arrow</a>
+  <b>1. The US Constitution</b><a href="#shape">The shape of it</a><a href="#six">Six clauses that run immigration law</a><a href="#cases">Sixteen cases that built the frame</a><a href="#read1">Where to read it</a>
+  <b>2. Federal immigration law</b><a href="#stack">One statute, six agencies</a><a href="#who">Who touches a student's file</a><a href="#ladder">The ladder a case climbs</a><a href="#ten">Ten words that carry the field</a>
+  <b>3. Students</b><a href="#line">The F-1 line, station by station</a><a href="#moved">What moved in 2025 and 2026</a><a href="#shelf">The student-visa shelf</a>
+  <b>4. California</b><a href="#calaws">The laws you need by name</a><a href="#doors">Five doors into the bar</a><a href="#gates">The two gates</a><a href="#which">Which door for you</a><a href="#orgs">Where the work happens</a>
+  <b>5 to 9</b><a href="#plan">The twelve-week plan</a><a href="#books">The bookshelf</a><a href="#howread">How to read a case and a statute</a><a href="#people">People and places</a><a href="#gloss">Glossary</a><a href="#watch">The watch list</a>
+ </div></details></div>
+</section>
+
+<section class="w sec" id="letter"><span class="eyebrow">Before you start</span>
+<div class="letter">
+<p>You said you want to do law in California, and that the part you actually care about is immigration, mostly for students. Good. That is a narrow enough target to aim at, and wide enough to make a career out of.</p>
+<p>I put this together the way I would have wanted it when I started reading for UPSC. Not a syllabus. A map, with an order, with opinions. Where I say "skip this for now", I mean it. You can come back later.</p>
+<p><b>One.</b> US law has layers, and almost every confusion a beginner has is a layer confusion. The first diagram here is the one I want you to be able to redraw from memory in two weeks.</p>
+<p><b>Two.</b> Immigration law changed more in 2025 and 2026 than in the ten years before. Some rules here were made, challenged and struck down within months. I have put a date next to anything that moved. Before you quote any of it, check the date and check the source.</p>
+<p><b>Three.</b> Read primary sources early. Not summaries of the Constitution, the Constitution. Not a blog about OPT, the DHS page about OPT. It is slower in week one and much faster by week six.</p>
+<p>Take the twelve weeks seriously. Then call me.</p>
+<p class="sig">Murali</p>
+</div></section>
+
+<section class="w sec" id="watchv"><header><h2>Three short videos, if you want the outline first</h2><p>Each one is under two minutes, made to be watched on a phone. Then read the page.</p></header>
+<div class="vids">
+ <figure><video controls preload="none" playsinline poster="media/poster-1.jpg" src="media/video-1.mp4"></video><figcaption><b>1. Where law lives</b><span>The five layers, and the arrow between Washington and Sacramento</span></figcaption></figure>
+ <figure><video controls preload="none" playsinline poster="media/poster-2.jpg" src="media/video-2.mp4"></video><figcaption><b>2. The F-1 line</b><span>From the I-20 to the green card, station by station</span></figcaption></figure>
+ <figure><video controls preload="none" playsinline poster="media/poster-3.jpg" src="media/video-3.mp4"></video><figcaption><b>3. Five doors to the California bar</b><span>Which route, what it costs, and the two gates after</span></figcaption></figure>
+</div>
+<p class="k" style="margin-top:20px">The same material as a phone-shaped PDF, 62 pages: <a href="media/law-from-zero.pdf" download>download it</a>.</p>
+</section>
+
+<!-- PART 0 -->
+<div class="w part" id="p0"><div><span>Part 0 · The one idea</span><p class="idea">Immigration law is <i>federal</i>. Your life is <em>state</em>.</p></div>
+<div><p>Who gets a visa, who can work, who gets deported: Washington decides. Tuition, a driving licence, whether campus police talk to ICE, whether you can get a law licence: Sacramento decides.</p><p>People who only read federal law cannot explain why an undocumented student pays in-state fees at UC Davis. People who only read California law cannot explain why the state could not stop a visa revocation in April 2025. You need both columns, and the arrow between them.</p></div></div>
+
+<section class="w sec" id="map"><header><h2>The layer map</h2><p>Read down a column to go from principle to practice. Read across a row to see the state version of the same thing. When a California rule touches immigration, ask first: is this a row Congress has already occupied?</p></header>
+<div class="lm">
+ <div class="hd">Layer</div><div class="hd">Federal (Washington)</div><div class="hd">California (Sacramento)</div>
+ <div class="ly">Layer 1<b>The constitutions</b></div><div class="fed"><h4>US Constitution</h4><p>7 articles, 27 amendments. Everything below obeys it.</p></div><div class="ca"><h4>California Constitution</h4><p>Longer than the US one. More rights, never fewer.</p></div>
+ <div class="ly">Layer 2<b>Statutes</b>what the legislature wrote</div><div class="fed"><h4>INA, Title 8 US Code</h4><p>The 1952 Act, amended hundreds of times.</p></div><div class="ca"><h4>29 California Codes</h4><p>Education, Government, Business and Professions.</p></div>
+ <div class="ly">Layer 3<b>Regulations</b>how agencies apply it</div><div class="fed"><h4>8 CFR</h4><p>Chapter I is DHS. Chapter V is the immigration courts.</p></div><div class="ca"><h4>Code of Regulations</h4><p>Plus State Bar rules, like Rule 4.30.</p></div>
+ <div class="ly">Layer 4<b>Manuals</b>what the officer actually reads</div><div class="fed"><h4>Policy Manual, 9 FAM</h4><p>Not law. Still decides your file.</p></div><div class="ca"><h4>UC, CSU, DMV policies</h4><p>Campus ICE alerts (SB 98), AB 60 licence rules.</p></div>
+ <div class="ly">Layer 5<b>Courts</b>who says what the words mean</div><div class="fed"><h4>Supreme Court, 9th Circuit</h4><p>Plus immigration courts and the BIA, inside DOJ.</p></div><div class="ca"><h4>California Supreme Court</h4><p>In re Garcia (2014): a law licence without status.</p></div>
+ <div class="clash"><span>Where the columns clash, federal wins.</span> Article VI, the Supremacy Clause.</div>
+</div>
+<ol class="thumbs" id="thumb">
+ <li class="e1"><b class="n">1</b><h4>Direct regulation of immigration is federal.</h4><p>A state cannot invent its own visa or its own deportation. Arizona tried in 2010 and lost most of it in <i>Arizona v. United States</i> (2012).</p></li>
+ <li class="e4"><b class="n">2</b><h4>A state may refuse to help.</h4><p>Washington cannot order California police to do federal work. That is why SB 54, the "sanctuary" law, has survived.</p></li>
+ <li class="e2"><b class="n">3</b><h4>A state cannot punish federal officers for federal work.</h4><p>That is why California's 2025 mask ban for officers, SB 627, was blocked in court within months.</p></li>
+</ol>
+</section>
+
+<!-- PART 1 -->
+<div class="w part" id="p1"><div><span>Part 1 · The US Constitution</span><h2>Short document. Read all of it.</h2></div>
+<div><p>About 7,500 words with the amendments. You can read it in an evening, then again with the annotations, slowly, over two weeks.</p><p>The word "immigration" is not in it. What it gives you is the frame: who has the power (Congress and the President), what limits that power (due process, equal protection), and who referees (the courts). Every immigration case is an argument inside that frame.</p></div></div>
+
+<section class="w sec" id="shape"><header><h2>The shape of it</h2></header>
+<table class="tbl stk"><thead><tr><th>Part</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Preamble</td><td>"We the People." One sentence. Sets who is speaking.</td></tr>
+<tr><td>Art. I</td><td>Congress. The longest article. Section 8 lists its powers.</td></tr>
+<tr><td>Art. II</td><td>The President. Executive power, foreign affairs, "take care that the laws be faithfully executed."</td></tr>
+<tr><td>Art. III</td><td>The courts. Supreme Court plus whatever lower courts Congress creates.</td></tr>
+<tr><td>Art. IV</td><td>States and each other. Full faith and credit, new states.</td></tr>
+<tr><td>Art. V</td><td>How to amend it. Hard by design.</td></tr>
+<tr><td>Art. VI</td><td>Supremacy Clause. Federal law beats state law. Oaths of office.</td></tr>
+<tr><td>Art. VII</td><td>Ratification. Historical now.</td></tr>
+<tr><td>Amend. 1 to 10</td><td>Bill of Rights, 1791. Speech, religion, arms, searches, due process, jury.</td></tr>
+<tr><td>Amend. 11 to 27</td><td>The rest. The 14th (1868) is the one you will live in.</td></tr>
+</tbody></table>
+</section>
+
+<section class="w sec" id="six"><header><h2>The six pieces that run immigration law</h2><p>If you only memorise six clauses, memorise these. You will see them cited in nearly every big immigration case.</p></header>
+<ol class="six">
+ <li><b class="n">1</b><div><h4>Art. I, s. 8, cl. 4. Naturalization</h4><p>Congress may "establish an uniform Rule of Naturalization." The textual hook for Congress controlling citizenship and, by extension, entry.</p></div></li>
+ <li><b class="n">2</b><div><h4>Art. I, s. 8, cl. 3. Commerce</h4><p>Commerce "with foreign Nations." The old cases leaned on this before the plenary power idea took over.</p></div></li>
+ <li><b class="n">3</b><div><h4>Art. II. Executive power</h4><p>Foreign affairs. Where proclamations like the travel bans come from, read together with INA section 212(f).</p></div></li>
+ <li><b class="n">4</b><div><h4>Art. VI, cl. 2. Supremacy</h4><p>The root of preemption, the doctrine that killed most of Arizona's SB 1070.</p></div></li>
+ <li><b class="n">5</b><div><h4>5th Amendment. Due process</h4><p>"No person shall be deprived of life, liberty, or property, without due process of law." Person, not citizen. That one word is why a non-citizen gets a hearing before removal.</p></div></li>
+ <li><b class="n">6</b><div><h4>14th Amendment. Citizenship and equal protection</h4><p>Born here and subject to the jurisdiction: a citizen. And no state may deny "any person within its jurisdiction" equal protection. <i>Wong Kim Ark</i> and <i>Plyler</i> live here.</p></div></li>
+</ol>
+<p class="note"><b>One doctrine you will hate and must know: plenary power.</b> Since <i>Chae Chan Ping</i> in 1889, courts have said that admitting and excluding foreigners is a political question for Congress and the President, so judges review it very lightly. Inside the country, non-citizens get more protection. At the border, almost none. A lot of immigration litigation is really an argument about which side of that line a person is standing on.</p>
+</section>
+
+<section class="w sec" id="cases"><header><h2>Sixteen cases that built the frame</h2><p>Read the Oyez summary first, then the opinion. One case a day is enough. The holding is one sentence; the reasoning is what you are reading for. Press a dot.</p></header>
+<div class="tabs" id="ctabs" role="group" aria-label="Filter cases"><button aria-pressed="true" data-f="all">All 16</button><button aria-pressed="false" data-f="e2">Power to exclude</button><button aria-pressed="false" data-f="e3">Rights of the person</button><button aria-pressed="false" data-f="e1">Federal against state</button><button aria-pressed="false" data-f="e4">Since 2025</button></div>
+<div class="cstrip" id="cstrip" role="group" aria-label="Cases by year"></div>
+<div class="cview" id="cview" aria-live="polite"></div>
+<p class="k" style="margin-top:18px">Summaries: <a href="https://www.oyez.org">oyez.org</a> and <a href="https://www.scotusblog.com">scotusblog.com</a>. CRS briefs on <i>CASA</i> and <i>Barbara</i>: <a href="https://www.congress.gov/crs-products">congress.gov/crs-products</a>.</p>
+</section>
+
+<section class="w sec" id="read1"><header><h2>Read it here, in this order</h2></header>
+<ol class="reads">
+ <li><h4><i>a</i>The text itself. Constitution Annotated</h4><p>Library of Congress. Read the plain text first, then each clause's essay.</p><a class="u" href="https://constitution.congress.gov/constitution/">constitution.congress.gov/constitution</a></li>
+ <li><h4><i>b</i>Interactive Constitution</h4><p>National Constitution Center. Each clause has two scholars, one from each side, writing what they agree on and where they split. Best thing on the internet for a beginner.</p><a class="u" href="https://constitutioncenter.org/the-constitution">constitutioncenter.org/the-constitution</a></li>
+ <li><h4><i>c</i>Khan Academy, US Government and Civics</h4><p>Free. Do the units on the foundations, the branches and civil liberties. Skip the test-prep parts.</p><a class="u" href="https://www.khanacademy.org/humanities/us-government-and-civics">khanacademy.org/humanities/us-government-and-civics</a></li>
+ <li><h4><i>d</i>Akhil Amar's Yale courses</h4><p>"America's Written Constitution" and "America's Unwritten Constitution" on Coursera. Free to audit. The best lecturer on this subject alive, and he is funny.</p><a class="u" href="https://www.coursera.org/learn/written-constitution">coursera.org/learn/written-constitution</a><br><a class="u" href="https://www.coursera.org/learn/unwritten-constitution">coursera.org/learn/unwritten-constitution</a></li>
+ <li><h4><i>e</i>Penn, "An Introduction to American Law"</h4><p>Coursera, free to audit. Six short modules. Do this before any immigration reading: it explains how a common law system argues.</p><a class="u" href="https://www.coursera.org/learn/american-law">coursera.org/learn/american-law</a></li>
+ <li><h4><i>f</i>Oyez</h4><p>Every Supreme Court case with the oral argument audio. Listen to one argument a week while walking.</p><a class="u" href="https://www.oyez.org">oyez.org</a></li>
+ <li><h4><i>g</i>CRS reports</h4><p>The Congressional Research Service writes neutral explainers for members of Congress. Search "immigration" and sort by date. This is your 2026 update feed.</p><a class="u" href="https://www.congress.gov/crs-products">congress.gov/crs-products</a></li>
+</ol>
+</section>
+
+<!-- PART 2 -->
+<div class="w part" id="p2"><div><span>Part 2 · Federal immigration law</span><h2>One statute, one set of rules, six agencies.</h2></div>
+<div><p>The Immigration and Nationality Act of 1952, patched hundreds of times since, is the statute. Everything else is somebody applying it.</p></div></div>
+
+<section class="w sec" id="stack"><header><h2>Four places the rules live</h2></header>
+<ol class="reads">
+ <li><h4><i>1</i>The statute: INA, Title 8 US Code</h4><p>Lawyers cite both numbers. "INA 212(a)" and "8 USC 1182(a)" are the same sentence. Learn to convert; a table is on the uscode site.</p><a class="u" href="https://uscode.house.gov/browse/prelim@title8">uscode.house.gov/browse/prelim@title8</a></li>
+ <li><h4><i>2</i>The regulations: 8 CFR</h4><p>Chapter I is DHS (USCIS, ICE, CBP). Chapter V is the immigration courts under DOJ. The F-1 rules live at <code>8 CFR 214.2(f)</code>. Bookmark that one.</p><a class="u" href="https://www.ecfr.gov/current/title-8">ecfr.gov/current/title-8</a></li>
+ <li><h4><i>3</i>The manuals</h4><p>USCIS Policy Manual (benefits), 9 FAM (consulates), Study in the States (students). Officers read these, not the statute.</p><a class="u" href="https://www.uscis.gov/policy-manual">uscis.gov/policy-manual</a><br><a class="u" href="https://fam.state.gov/fam/09FAM/09FAM.html">fam.state.gov/fam/09FAM</a><br><a class="u" href="https://studyinthestates.dhs.gov">studyinthestates.dhs.gov</a></li>
+ <li><h4><i>4</i>Precedent</h4><p>Board of Immigration Appeals decisions bind every immigration judge. Circuit courts bind within their circuit. California is in the Ninth.</p><a class="u" href="https://www.justice.gov/eoir/ag-bia-decisions">justice.gov/eoir/ag-bia-decisions</a></li>
+</ol>
+</section>
+
+<section class="w sec" id="who"><header><h2>Who touches a student's file</h2><p>Six agencies, one file. Four of the six sit inside the Department of Homeland Security. State and Labor are outside it. The courts are in Justice. When a student's case goes wrong, first find which agency holds the file.</p></header>
+<div class="ag">
+ <div class="e1"><h4>State Department (DOS)</h4><p>The consulate: DS-160, interview, visa stamp. 9 FAM.</p><span class="dt">Social media must be public (Jun 2025)</span></div>
+ <div class="e2"><h4>Customs and Border Protection</h4><p>The airport. Admits you and issues the I-94. A visa lets you ask. CBP answers.</p></div>
+ <div class="e3"><h4>ICE, through SEVP</h4><p>Certifies schools, runs SEVIS, where your status lives. Your DSO updates it.</p><span class="dt">Spring 2025: 4,700 records cut, then restored</span></div>
+ <div class="e4"><h4>USCIS</h4><p>Benefits: OPT card (I-765), H-1B (I-129), green card (I-140, I-485), citizenship (N-400).</p></div>
+ <div class="e5"><h4>Department of Labor (DOL)</h4><p>The wage side: LCA for the H-1B, PERM for the green card.</p></div>
+ <div class="e6"><h4>Immigration courts, EOIR in DOJ</h4><p>Only if it goes wrong. Judge, then the BIA, then the 9th Circuit. Not Article III judges.</p></div>
+</div>
+</section>
+
+<section class="w sec" id="ladder"><header><h2>The ladder a case climbs</h2><p>A person climbs the right side. A rule is attacked on the left.</p></header>
+<div class="ladder">
+ <div class="top1"><h4>US Supreme Court</h4><p>3 to 6 immigration cases a year</p></div>
+ <div class="dc"><h4>District court</h4><p>Habeas, APA suits, rule challenges. A real judge with life tenure.</p><span class="died">The D/S rule died here, 16 Nov 2026.</span></div>
+ <div><h4>Court of Appeals</h4><p>9th Circuit for California</p></div>
+ <div class="r"><h4>Board of Immigration Appeals</h4><p>Virginia. Mostly on paper.</p></div>
+ <div class="r"><h4>Immigration Judge</h4><p>Removal proceedings. No free lawyer.</p></div>
+</div>
+<p class="note">The bottom two rungs are not courts in the Article III sense. Immigration judges and the BIA are Department of Justice employees. That is why so much of the 2025 to 2026 action happened in district courts: when the fight is about a rule or a policy, you sue under the Administrative Procedure Act, and that goes to a real judge.</p>
+</section>
+
+<section class="w sec" id="ten"><header><h2>Ten words that carry the whole field</h2></header>
+<div class="words">
+ <div><h4>Admission</h4><p>Lawful entry after inspection. The moment your rights change. Inside and admitted is the strongest position a non-citizen can be in.</p></div>
+ <div><h4>Inadmissibility <code>INA 212</code></h4><p>The list of reasons to keep someone out. Health, crime, security, public charge, prior violations.</p></div>
+ <div><h4>Deportability <code>INA 237</code></h4><p>The list of reasons to remove someone who was admitted. Note the two lists differ.</p></div>
+ <div><h4>Nonimmigrant vs immigrant</h4><p>Temporary purpose (F-1, H-1B, B-2) vs permanent (green card). An F-1 must show "nonimmigrant intent." H-1B allows "dual intent."</p></div>
+ <div><h4>Status vs visa</h4><p>The visa is the stamp that lets you ask to enter. Status is what you hold inside. A visa can expire while status continues. Students mix these up constantly.</p></div>
+ <div><h4>Unlawful presence</h4><p>Time inside without status. 180 days triggers a 3-year bar on return; a year triggers 10. For students, when the clock starts is exactly what the D/S fight was about.</p></div>
+ <div><h4>Discretion</h4><p>Many benefits are "may grant," not "shall grant." An officer can say no even when you qualify. Much of practice is making the no hard to write.</p></div>
+ <div><h4>Priority date</h4><p>Your place in the green card queue. For an Indian in EB-2, the November 2026 bulletin was still processing dates from November 2013.</p></div>
+ <div><h4>Preemption</h4><p>Federal law pushing state law aside. Express, field or conflict. The Arizona case is the textbook.</p></div>
+ <div><h4>APA <code>Administrative Procedure Act</code></h4><p>How agencies must make rules: notice, comments, a reasoned answer. Break the procedure and the rule dies, even if the policy was lawful. DACA in 2020, D/S in 2026.</p></div>
+</div>
+</section>
+
+<!-- PART 3 -->
+<div class="w part" id="p3"><div><span>Part 3 · Students</span><h2>The F-1 journey, station by station</h2></div>
+<div><p>This is the line you will spend your career on. Learn every station, what document moves you to the next one, and which agency holds the signal.</p><p>Three student visas exist. F-1 is academic study and is 90 percent of what you will see. J-1 is exchange visitors, with a two-year home-return rule for some. M-1 is vocational. The line below is F-1.</p></div></div>
+
+<section class="w sec" id="line"><header><h2>The F-1 line</h2><p>Eleven stations, and one branch line for people who can skip the employer. Each station has a form number. Learn the form numbers; practitioners speak in them. The colour is the agency that holds the file.</p></header>
+<ol class="line">
+ <li class="gap e0"><span class="gap">Part one: getting in</span></li>
+ <li class="e3"><h4>Admission to a SEVP-certified school <code>I-20</code></h4><p>The DSO issues Form I-20. No I-20, no visa.</p></li>
+ <li class="e3"><h4>SEVIS fee <code>I-901</code></h4><p>Paid to ICE. Keep the receipt forever.</p></li>
+ <li class="e1"><h4>Visa application, interview, stamp <code>DS-160</code></h4><p>At the consulate (DOS). Social media must be public.</p><span class="flag">Travel ban: F, M and J visas suspended for nationals of the fully banned countries, 39 countries in all.</span></li>
+ <li class="e2"><h4>Port of entry <code>I-94</code></h4><p>CBP admits you for D/S, duration of status.</p><span class="flag">The 2026 fixed four-year rule was struck down on 16 Nov 2026. Watch the appeal.</span></li>
+ <li class="e3"><h4>Study, full course load <code>CPT</code></h4><p>On-campus work allowed. CPT if the job is part of the curriculum. Drop below full-time without DSO approval and SEVIS terminates.</p></li>
+ <li class="gap e0"><span class="gap">Part two: working and staying</span></li>
+ <li class="e4"><h4>OPT, 12 months <code>I-765</code></h4><p>To USCIS, up to 90 days before graduation. 90 unemployment days allowed.</p><span class="flag">Oct 2026: a $70,000 fee proposed, not in force.</span></li>
+ <li class="e4"><h4>STEM OPT, 24 more months <code>I-983</code></h4><p>STEM degrees, E-Verify employers, a training plan on Form I-983. 150 unemployment days.</p></li>
+ <li class="e4"><h4>H-1B, the lottery <code>I-129</code></h4><p>85,000 a year. Since Feb 2026 weighted by wage: 1 entry at Level I, 4 at Level IV. Cap-gap keeps you in status while it is pending. Dual intent from here.</p></li>
+ <li class="e5"><h4>PERM, then I-140 <code>I-140</code></h4><p>Employer proves no US worker was available, then petitions USCIS. Your priority date is set here.</p></li>
+ <li class="e4 side"><h4>Side track: EB-1A, NIW, O-1</h4><p>Self-petition. No employer, no PERM.</p></li>
+ <li class="e6"><h4>The wait</h4><p>India, EB-2: the Nov 2026 bulletin sat at Nov 2013. Thirteen years. This one number shapes every Indian client's strategy.</p></li>
+ <li class="e4"><h4>Green card <code>I-485</code></h4><p>Adjustment of status. Five years on, citizenship: <code>N-400</code>.</p></li>
+</ol>
+<p class="note"><b>Two things the line does not show.</b> First, the clock: an F-1 who falls out of status may be able to apply for reinstatement, but unlawful presence can start counting, and 180 days of it means a three-year bar on return. Second, intent: an F-1 must convince the consulate that she plans to go home, while the H-1B allows dual intent. A student who applies for a green card too early, on the wrong visa, can break the line behind her.</p>
+</section>
+
+<section class="w sec" id="moved"><header><h2>What moved in 2025 and 2026, dated so you can check me</h2><p>This is the part that will go stale first. Each line has a status as of 30 Nov 2026. Press a bar to find its row.</p></header>
+<div class="keys" style="margin:0 0 6px"><span class="e3"><i></i>In force</span><span class="e2"><i></i>Struck down or reversed</span><span class="e4"><i></i>Proposed</span><span class="e6"><i></i>Not enforced, in court</span></div>
+<div class="ev" id="ev" role="group" aria-label="Changes by date"></div>
+<table class="tbl stk" id="evt"><thead><tr><th>Date</th><th>What</th><th>Status</th></tr></thead><tbody></tbody></table>
+<p class="k">Confirm at <a href="https://studyinthestates.dhs.gov">studyinthestates.dhs.gov</a> (DHS), <a href="https://www.nafsa.org/regulatory-information">nafsa.org/regulatory-information</a> (NAFSA) and <a href="https://www.congress.gov/crs-products">congress.gov/crs-products</a> (CRS). For the H-1B fee cases, read the dockets on <a href="https://www.courtlistener.com">courtlistener.com</a>, not a law-firm blog.</p>
+<p class="note"><b>Why this matters for you as a learner.</b> Every row is a lesson in the layer map. A proclamation is Article II. A rule is 8 CFR and the APA. A SEVIS termination is Layer 4 guidance applied by Layer 3 officers. The courts that stopped them were Layer 5. If you can place each row on the map, you understand the system.</p>
+</section>
+
+<section class="w sec" id="shelf"><header><h2>The student-visa shelf</h2></header>
+<ol class="reads">
+ <li><h4><i>a</i>Study in the States</h4><p>DHS's own site for students and schools. Read the whole "Students" section. It is the plain-English version of 8 CFR 214.2(f).</p><a class="u" href="https://studyinthestates.dhs.gov">studyinthestates.dhs.gov</a></li>
+ <li><h4><i>b</i>8 CFR 214.2(f)</h4><p>The actual F-1 regulation. Long and ugly. Read it once with Study in the States open next to it, matching paragraph to paragraph.</p><a class="u" href="https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-214/section-214.2">ecfr.gov/current/title-8/.../section-214.2</a></li>
+ <li><h4><i>c</i>ICE SEVP and the SEVIS Help Hub</h4><p>How schools and DSOs are supposed to behave. You will want to know this better than most DSOs do.</p><a class="u" href="https://www.ice.gov/sevis">ice.gov/sevis</a></li>
+ <li><h4><i>d</i>NAFSA regulatory pages</h4><p>The association of international student advisers. Their news feed is the fastest reliable signal on student rule changes.</p><a class="u" href="https://www.nafsa.org/regulatory-information">nafsa.org/regulatory-information</a></li>
+ <li><h4><i>e</i>USCIS, Working in the United States</h4><p>The H-1B, OPT and permanent worker pages. Read "Permanent Workers" to understand EB-1 to EB-5.</p><a class="u" href="https://www.uscis.gov/working-in-the-united-states">uscis.gov/working-in-the-united-states</a></li>
+ <li><h4><i>f</i>The Visa Bulletin</h4><p>Monthly, from the State Department. Learn to read the "final action" and "dates for filing" charts for India. Do it every month; it becomes instinct.</p><a class="u" href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html">travel.state.gov/.../visa-bulletin.html</a></li>
+ <li><h4><i>g</i>University ISSS pages</h4><p>Berkeley, Stanford and UC Davis international offices write excellent plain explainers whenever a rule changes. Stanford's page broke the D/S vacatur clearly.</p><a class="u" href="https://immigration.stanford.edu">immigration.stanford.edu</a></li>
+</ol>
+</section>
+
+<!-- PART 4 -->
+<div class="w part" id="p4"><div><span>Part 4 · California</span><h2>What the state actually controls</h2></div>
+<div><p>California cannot issue a visa. It can decide whether a student without one pays resident tuition, gets state aid, drives, or becomes a lawyer. It has said yes to all four.</p><p>The California Constitution sits on top. Under it are 29 subject codes. A bill is called AB (Assembly) or SB (Senate) plus a number while it moves; once signed it becomes sections of a code. "AB 540" is the bill name; the law is Education Code section 68130.5. Search both at <a href="https://leginfo.legislature.ca.gov">leginfo</a>.</p></div></div>
+
+<section class="w sec" id="calaws"><header><h2>The laws you need by name</h2></header>
+<table class="tbl stk"><thead><tr><th>Law</th><th>Year</th><th>What it does</th></tr></thead><tbody>
+<tr><td>AB 540</td><td>2001</td><td>In-state tuition for anyone who did three years of California high school, regardless of status. Ed. Code 68130.5.</td></tr>
+<tr><td>AB 130, AB 131 <span class="k">California Dream Act</span></td><td>2011</td><td>Private scholarships, then state aid like Cal Grant, for AB 540 students.</td></tr>
+<tr><td>AB 60</td><td>2013</td><td>Driver's licences regardless of status, from January 2015.</td></tr>
+<tr><td>AB 1024</td><td>2013</td><td>The State Bar may admit applicants not lawfully present. Made <i>In re Garcia</i> possible.</td></tr>
+<tr><td>SB 54 <span class="k">California Values Act</span></td><td>2017</td><td>Limits state and local police cooperation with federal immigration enforcement. Gov. Code 7284.</td></tr>
+<tr><td>SB 98</td><td>2025</td><td>Schools, UC, CSU and community colleges must alert the campus when immigration agents are confirmed on site. Policies due 1 Mar 2026.</td></tr>
+<tr><td>SB 81</td><td>2025</td><td>Limits immigration enforcement in non-public areas of hospitals; treats immigration status as health information.</td></tr>
+<tr><td>SB 627, SB 805</td><td>2025</td><td>Officer mask ban and ID rules. Enjoined as applied to federal officers; permanent injunction stipulated 17 Nov 2026.</td></tr>
+</tbody></table>
+<p class="k">Bill text and history: <a href="https://leginfo.legislature.ca.gov">leginfo.legislature.ca.gov</a>. The Garcia opinion: <a href="https://law.justia.com/cases/california/supreme-court/2014/s202512.html">law.justia.com</a>.</p>
+</section>
+
+<section class="w sec" id="doors"><header><h2>Five doors into the California bar</h2><p>Most states require an ABA law degree. California lets you in through five routes, including one with no law school at all. All five start from the same place: two years of college (60 units), or CLEP. The baby bar, 100 questions on contracts, criminal law and torts, held in June and October, applies only to the two doors marked.</p></header>
+<div class="doors">
+ <div class="door e1"><span class="yrs">3<small>years</small></span><h4>ABA JD</h4><p>Valid in every state. LSAT or GRE. $70k to $87k a year in tuition.</p><span class="ok">No baby bar</span></div>
+ <div class="door e3"><span class="yrs">3 to 4<small>years</small></span><h4>California-accredited JD</h4><p>Valid in California, often not elsewhere. Cheaper, evening classes.</p><span class="ok">No baby bar</span></div>
+ <div class="door e4"><span class="yrs">4<small>years</small></span><h4>Unaccredited, registered school</h4><p>Distance or fixed facility. The cheapest school.</p><span class="bb">Baby bar, year 1</span></div>
+ <div class="door e5"><span class="yrs">4<small>years</small></span><h4>Law office study</h4><p>72 hours a month with a lawyer of 5+ years, 2 of them in California. No tuition.</p><span class="bb">Baby bar, year 1</span></div>
+ <div class="door e2"><span class="yrs">1<small>year LLM</small></span><h4>Foreign law degree (an Indian LLB)</h4><p>Evaluated, plus a 1-year US LLM with bar subjects, Rule 4.30. Fully admitted advocates sit directly.</p><span class="ok">No baby bar</span></div>
+</div>
+<div class="gates" id="gates">
+ <div><b class="n">Gate 1</b><h4>MPRE (score 86) and moral character</h4><p>Ethics exam, then a background check. Start early.</p></div>
+ <div><b class="n">Gate 2</b><h4>California Bar Exam, 2 days</h4><p>200 MBE questions, 5 California essays, 1 performance test. Last Tuesday and Wednesday of February and July. From July 2028: NextGen UBE, passing score 1390.</p></div>
+ <div><b class="n">Then</b><h4>Licence</h4><p>No lawful status needed. <i>In re Garcia</i>, 2014.</p></div>
+</div>
+<h3 style="margin-top:40px">Pass rates, first-time takers</h3>
+<div class="stats">
+ <div><b>69.7%</b><span>July 2025 (everyone: 54.8%)</span></div>
+ <div><b>43.9%</b><span>February 2026 (everyone: 30.8%)</span></div>
+ <div><b>64.7%</b><span>July 2026 (everyone: 48.3%). Lowest July in five years.</span></div>
+</div>
+<p>February is always lower; it has more repeaters. The exam is hard. Plan for it, do not fear it. And remember February 2025: the State Bar used questions written by Kaplan, some drafted with AI, and a remote testing platform that failed. Scores were adjusted, the bar went back to the national MBE, and the State Auditor investigated. Even the examiners make layer mistakes.</p>
+<p class="k"><a href="https://www.calbar.ca.gov/news/state-bar-announces-july-2026-bar-exam-results">July 2026 results</a> · <a href="https://www.auditor.ca.gov/reports/2025-051/">State Auditor report</a></p>
+</section>
+
+<section class="w sec" id="which"><header><h2>Which door for you</h2><p>My opinion. You can disagree.</p></header>
+<div class="words">
+ <div><h4>No law degree yet</h4><p>The ABA JD opens the most rooms. It is also the expensive one: an F-1, three years, and tuition from about $70,000 at Berkeley (non-resident, 2026-27) to about $86,500 at USC (2025-26). Scholarships exist and immigration-focused schools give them. The LSAT is still the default; the GRE is accepted at many schools. Check each school.</p></div>
+ <div><h4>An LLB in India first</h4><p>The foreign degree door is faster and cheaper. One year of LLM at an ABA school with at least 12 units in bar-tested subjects, then the exam. Firms know the JD; many treat an LLM as second-tier. For immigration practice, full of small firms and non-profits, that matters less than in corporate law.</p></div>
+ <div><h4>Law office study</h4><p>Real and nearly free, but you need a California lawyer who will take you for four years and sign the forms every six months. Treat it as a bonus if you find such a person, not as the plan.</p></div>
+ <div><h4>Before any of it: the non-lawyer door</h4><p>The DOJ Recognition and Accreditation program lets a non-lawyer at a recognised non-profit become an Accredited Representative, before USCIS (partial) or the immigration courts too (full). 8 CFR 1292.11 to 1292.20. The fastest way to touch real student cases. <a href="https://www.justice.gov/eoir/recognition-and-accreditation-program-frequently-asked-questions">EOIR FAQ</a></p></div>
+</div>
+<p class="k">Read the rules yourself: <a href="https://calbar.ca.gov/Admissions/Requirements/Education/Legal-Education">routes</a> · <a href="https://www.calbar.ca.gov/admissions/requirements/education/legal-education/foreign-education">foreign degrees, Rule 4.30</a> · <a href="https://www.calbar.ca.gov/Admissions/Requirements/Education/Legal-Education/Law-Office-or-Judges-Chamber">law office study</a> · <a href="https://www.calbar.ca.gov/admissions/examinations/first-year-law-students-examination">baby bar</a> · <a href="https://www.calbar.ca.gov/news/notice-bar-exam-be-administered-beginning-july-2028">NextGen from 2028</a></p>
+</section>
+
+<section class="w sec" id="orgs"><header><h2>Where immigration work happens in California</h2><p>Most of it is non-profit, clinic and small-firm. Start with their webinars, then their volunteer pages.</p></header>
+<ol class="reads">
+ <li><h4>ILRC, Immigrant Legal Resource Center</h4><p>San Francisco. Trains the trainers. Their practice manuals and free webinars are the best technical teaching in the field.</p><a class="u" href="https://www.ilrc.org">ilrc.org</a></li>
+ <li><h4>CHIRLA</h4><p>Los Angeles. Direct services and organising. Large volunteer programme.</p><a class="u" href="https://www.chirla.org">chirla.org</a></li>
+ <li><h4>Asian Law Caucus</h4><p>San Francisco. Oldest Asian American legal organisation. Strong on students and workers.</p><a class="u" href="https://www.advancingjustice-alc.org">advancingjustice-alc.org</a></li>
+ <li><h4>UC Immigrant Legal Services Center</h4><p>UC Davis School of Law. Free immigration lawyers for every UC student and their families. Study what they publish.</p><a class="u" href="https://ucimm.law.ucdavis.edu">ucimm.law.ucdavis.edu</a></li>
+ <li><h4>CSU Immigration Legal Services Project</h4><p>The same idea for the 23 CSU campuses, funded by the state.</p><a class="u" href="https://calstate.edu/attend/student-services/resources-for-undocumented-students">calstate.edu/.../resources-for-undocumented-students</a></li>
+ <li><h4>California Immigrant Policy Center</h4><p>Sacramento. The policy side. Read them to understand why each bill exists.</p><a class="u" href="https://caimmigrant.org">caimmigrant.org</a></li>
+ <li><h4>Law school clinics</h4><p>UC Davis Immigration Law Clinic, UCLA, Stanford, USC, UC Law SF. Their case lists tell you what a student lawyer actually does all day.</p></li>
+ <li><h4>Immigration Advocates Network</h4><p>Free webinars and a directory of every non-profit legal provider in the country.</p><a class="u" href="https://www.immigrationadvocates.org">immigrationadvocates.org</a></li>
+</ol>
+</section>
+
+<!-- PART 5 -->
+<div class="w part" id="plan"><div><span>Part 5 · The plan</span><h2>Twelve weeks, about an hour a day</h2></div>
+<div><p>Six hours a week. Not more. The goal is to finish, not to be heroic in week one and gone by week three. Tick a week when it is done; this browser remembers.</p></div></div>
+<section class="w sec">
+<div class="prog"><div class="pb"><i id="pbar"></i></div><span id="ptxt">0 of 12 weeks done</span></div>
+<ol class="plan" id="plist"></ol>
+</section>
+
+<!-- PART 6 -->
+<div class="w part" id="books"><div><span>Part 6 · The bookshelf</span><h2>Free first. Buy one book, later.</h2></div>
+<div><p>Everything in the twelve weeks is free. Books come after, when you know which part of the field you like. Editions matter in this subject; an old immigration book is worse than none.</p></div></div>
+<section class="w sec"><header><h3>Buy one of these, after week 12</h3></header>
+<ol class="books">
+ <li class="e3"><div class="spine"><small>Buy first</small>U.S. Immigration Made Easy</div><p><b>Nolo, Ilona Bray.</b> 22nd edition, March 2025. Plain English, practical, covers students and work visas. About the price of a pizza.</p></li>
+ <li class="e1"><div class="spine"><small>Casebook</small>Immigration and Refugee Law and Policy</div><p><b>Legomsky and Thronson.</b> 7th edition, with a 2025 supplement. The casebook most people learn from. Dense, excellent, expensive; find a used one.</p></li>
+ <li class="e5"><div class="spine"><small>Casebook</small>Immigration and Citizenship: Process and Policy</div><p><b>Motomura and others.</b> 10th edition, 2026. The one that used to be called Aleinikoff. Newer, so more 2025 material.</p></li>
+ <li class="e2"><div class="spine"><small>Not yet</small>Kurzban's Immigration Law Sourcebook</div><p>20th edition, August 2026. The practitioner's brick. Do not buy it until you have a client. Nobody reads it cover to cover.</p></li>
+</ol>
+<p class="note"><b>Skip for now:</b> bar prep books, anything about the LSAT, any book older than 2024, and YouTube lawyers who sell consultations in the first minute. The good ones are on the podcasts below.</p>
+<h3 style="margin-top:36px">Podcasts and feeds</h3>
+<ol class="reads">
+ <li><h4><i>a</i>Immigration Review</h4><p>Kevin Gregg. Weekly summaries of every new BIA and circuit decision. The single best habit you can build. Thirty minutes a week.</p><a class="u" href="https://podcasts.apple.com/us/podcast/immigration-review/id1511655047">podcasts.apple.com/.../immigration-review</a></li>
+ <li><h4><i>b</i>Immigration Nerds</h4><p>Erickson Immigration Group. Employment side, so H-1B and green card heavy. Useful from week 8.</p></li>
+ <li><h4><i>c</i>NAFSA regulatory updates</h4><p>Not a podcast, a page. Check it on Mondays.</p><a class="u" href="https://www.nafsa.org/regulatory-information">nafsa.org/regulatory-information</a></li>
+ <li><h4><i>d</i>CRS, sorted by date</h4><p>A two-page "Legal Sidebar" on each big ruling, written for non-lawyers in Congress.</p><a class="u" href="https://www.congress.gov/crs-products">congress.gov/crs-products</a></li>
+ <li><h4><i>e</i>SCOTUSblog</h4><p>For the Supreme Court cases. Their case pages carry every brief.</p><a class="u" href="https://www.scotusblog.com">scotusblog.com</a></li>
+ <li><h4><i>f</i>CourtListener</h4><p>Free dockets. When a blog says "a court blocked the rule", find the docket here and read the order. Ten minutes, and you will know more than the blog.</p><a class="u" href="https://www.courtlistener.com">courtlistener.com</a></li>
+</ol>
+</section>
+
+<!-- PART 7 -->
+<div class="w part" id="howread"><div><span>Part 7 · How to read</span><h2>A case in five lines. A statute in four moves.</h2></div>
+<div><p>American law students "brief" a case. Do it in a notebook for every case in part 1. Five lines, no more. Then one extra line: why does this case matter for a student in California in 2026? If you cannot answer, read it again.</p></div></div>
+<section class="w sec">
+<ol class="firac">
+ <li class="e1"><b>F</b><h4>Facts</h4><p>Who did what to whom. Two sentences.</p></li>
+ <li class="e3"><b>I</b><h4>Issue</h4><p>The question the court had to answer, as a yes or no question.</p></li>
+ <li class="e4"><b>R</b><h4>Rule</h4><p>The legal principle the court used or announced.</p></li>
+ <li class="e2"><b>A</b><h4>Application</h4><p>How the rule met these facts. The reasoning lives here; spend your time here.</p></li>
+ <li class="e5"><b>C</b><h4>Conclusion</h4><p>Who won, and what happens next.</p></li>
+</ol>
+<p class="note"><b>Reading tip.</b> Read the syllabus (the summary at the top of a Supreme Court opinion), then the majority, then the dissent. Skip concurrences on the first pass. The dissent tells you what the majority was worried about.</p>
+<h3 style="margin-top:40px">A statute is an address. Learn to walk to it.</h3>
+<div class="addr" aria-label="212(a)(6)(C)(i)"><span class="e1">212</span><span class="e3">(a)</span><span class="e4">(6)</span><span class="e2">(C)</span><span class="e5">(i)</span></div>
+<div class="addrk"><span class="e1"><i></i>section</span><span class="e3"><i></i>subsection</span><span class="e4"><i></i>paragraph</span><span class="e2"><i></i>subparagraph</span><span class="e5"><i></i>clause</span></div>
+<ol class="moves">
+ <li><b class="n">1</b><h4>Find the definitions first</h4><p>INA 101 (8 USC 1101) defines "alien", "admission", "immigrant" and a hundred other words. Half of statutory arguments are definition arguments.</p></li>
+ <li><b class="n">2</b><h4>Read the structure before the words</h4><p>Section, subsection, paragraph, subparagraph, clause. Know where you are before you read what it says.</p></li>
+ <li><b class="n">3</b><h4>Find "shall" and "may"</h4><p>"Shall" binds. "May" is discretion. In immigration law this one word decides whether you can appeal.</p></li>
+ <li><b class="n">4</b><h4>Then go to the regulation</h4><p>The statute says what; 8 CFR says how. The Policy Manual says how the officer was told to do it. Read all three for any question that matters.</p></li>
+</ol>
+<p class="note"><b>The citation habit.</b> "USCIS says OPT is 12 months" is weak. "<code>8 CFR 214.2(f)(10)(ii)(A)(3)</code>, checked 30 Nov 2026" is strong. It feels pedantic in week one. By week twelve it is what separates you from everyone reading blogs.</p>
+</section>
+
+<!-- PART 8 -->
+<div class="w part" id="people"><div><span>Part 8 · People and places</span><h2>Who to learn from</h2></div>
+<div><p>A short list, on purpose. Follow these before you follow anyone with a ring light.</p></div></div>
+<section class="w sec">
+<div class="words">
+ <div><h4>Akhil Reed Amar</h4><p>Yale. The Constitution courses on Coursera. Start here for the frame.</p></div>
+ <div><h4>Hiroshi Motomura</h4><p>UCLA. Lead author of the "Process and Policy" casebook. The clearest writer on what immigration law is for.</p></div>
+ <div><h4>Stephen Legomsky</h4><p>Washington University, former USCIS chief counsel. The other casebook.</p></div>
+ <div><h4>Kevin Gregg</h4><p>The Immigration Review podcast. Teaches you to read decisions weekly.</p></div>
+ <div><h4>ILRC staff attorneys</h4><p>Their webinars are how most California practitioners learned the forms.</p></div>
+ <div><h4>Stanford, Berkeley and UC Davis ISSS offices</h4><p>Not people, but the fastest honest explainers when a student rule changes.</p></div>
+ <div><h4>Your future DSO</h4><p>Whoever runs international student services at the college you pick. Take them for coffee in month one.</p></div>
+</div>
+<p class="note"><b>Places.</b> The Ninth Circuit courthouse in San Francisco hears arguments in public and posts the audio. The San Francisco and Los Angeles immigration courts are open to observers. Sit in a master calendar hearing for one morning. You will learn more about the system in three hours than in a month of reading.</p>
+</section>
+
+<!-- PART 9 -->
+<div class="w part" id="gloss"><div><span>Part 9 · Glossary</span><h2>Forms and letters you will hear</h2></div>
+<div><p>Practitioners speak in form numbers. Type one to find it.</p></div></div>
+<section class="w sec">
+<label class="gsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="gq" type="search" placeholder="I-20, OPT, PERM…" aria-label="Search the glossary" autocomplete="off"></label>
+<div class="gl" id="gl"></div>
+<p class="k" id="gnone" hidden>Nothing matches. Try a form number without the dash.</p>
+</section>
+
+<section class="w sec" id="watch"><header><span class="eyebrow">The watch list</span><h2>Five things that may change this page</h2><p>Check these before you rely on parts 3 and 4. If any has moved, the reasoning still holds; only the status tags change.</p></header>
+<ol class="watch">
+ <li><div><h4>The D/S appeal</h4><p>The fixed-period rule was vacated on 16 Nov 2026. The government may appeal to the First Circuit. If it wins, students get four fixed years again.</p></div></li>
+ <li><div><h4>The OPT fee</h4><p>Proposed 8 Oct 2026, comments closed 9 Nov 2026. A final rule would be the biggest change to student work in twenty years.</p></div></li>
+ <li><div><h4>The $100,000 H-1B fee</h4><p>Three courts, three answers, appeals in the First and Ninth Circuits. Not enforced as of Nov 2026.</p></div></li>
+ <li><div><h4>The Alien Enemies Act</h4><p>The Supreme Court has ruled on procedure twice but not on the merits. Not a student issue directly, but it shows how far plenary power now stretches.</p></div></li>
+ <li><div><h4>The California bar's own exam component</h4><p>NextGen UBE starts July 2028; a California-specific section is proposed for July 2029, with a decision due in early 2027.</p></div></li>
+</ol>
+<div class="letter" style="margin-top:40px"><p>That is the map. It is deliberately short on everything except the order. When you finish the twelve weeks, the next one is about asylum, family, and the criminal-immigration line, which is where California practice gets hard and interesting. We will do that one together.</p><p class="sig">Murali</p></div>
+</section>
+</main>
+
+<footer class="foot"><p>Written by Murali. Sources checked on 30 Nov 2026.</p><p>Rules, fees and court orders change often. Confirm any date before you act on it. This is a study map, not legal advice.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
