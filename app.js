@@ -15,7 +15,9 @@ $('#th').addEventListener('click', () => {
 });
 const nav = $('#nav'), mb = $('#mb');
 mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
-nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); const m = $('.more[open]'); if (m) m.open = false; } });
+nav.addEventListener('click', e => {
+  if (e.target.closest('a[href="#contents"]')) { e.preventDefault(); e.stopPropagation(); const m = $('#contents'); m.open = true; m.scrollIntoView({ block: 'start' }); } if (e.target.closest('a')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); } });
 document.addEventListener('click', e => { const m = $('.more[open]'); if (!m) return; if (!m.contains(e.target) || e.target.closest('.more a')) m.open = false; });
 
 /* hero: one student's line, dyed by the agency that holds the file */
@@ -35,47 +37,61 @@ const LINE = [
   { a: 24.6, b: 25, c: 'e4', t: 'N-400', n: 'Citizenship', d: 'Five years after the green card: Form N-400, the interview, the oath. A US passport.' },
 ];
 const SPAN = 25;
-const rows = $('#rows'), hand = $('#hand'), scrub = $('#scrub');
+// the axis is squeezed: the first six years, where most stations are, take half the width
+const X = y => y <= 6 ? y / 6 * 50 : 50 + (y - 6) / (SPAN - 6) * 50;
+const Y = p => p <= 50 ? p / 50 * 6 : 6 + (p - 50) / 50 * (SPAN - 6); // X undone: slider position back to years
+let T = 0;
+const rows = $('#rows'), hand = $('#hand'), scrub = $('#scrub'), loom = $('#loom');
 const fmt = y => String(+y.toFixed(1));
 const bars = LINE.map((s, i) => {
   const r = el('div', 'row');
   const b = el('button', 'bar ' + s.c);
-  b.style.left = (s.a / SPAN * 100) + '%';
-  b.style.width = ((s.b - s.a) / SPAN * 100) + '%';
-  if (s.a / SPAN > 0.62) b.classList.add('r');
+  b.style.left = X(s.a) + '%';
+  b.style.width = (X(s.b) - X(s.a)) + '%';
+  if (X(s.b) > 62) b.classList.add('r');
   b.setAttribute('aria-label', `${s.n}, year ${fmt(s.a)} to ${fmt(s.b)}`);
-  b.append(el('span', 'lb', s.t));
-  b.addEventListener('click', () => { stop(); setT(s.a + 0.001); show(i, true); });
-  b.addEventListener('mouseenter', () => { if (!playing) show(i); });
-  r.append(b); rows.append(r);
+  b.addEventListener('click', () => { stop(); setT(s.a + 0.001); show([i], true); });
+  b.addEventListener('mouseenter', () => { if (!playing) show([i]); });
+  r.append(b, el('span', 'lb' + (b.classList.contains('r') ? ' r' : ''), s.t));
+  r.lastChild.addEventListener('click', () => b.click());
+  r.lastChild.style.setProperty('--x', (b.classList.contains('r') ? X(s.a) : X(s.b)) + '%');
+  r.lastChild.style.setProperty('--xa', X(s.a) + '%');
+  rows.append(r);
   return b;
 });
 const axis = $('#axis');
-for (let y = 0; y <= SPAN; y += 5) { const s = el('span', null, 'Year ' + y); s.style.left = (y / SPAN * 100) + '%'; if (y === SPAN) s.style.transform = 'translateX(-100%)'; axis.append(s); }
+[0, 2, 4, 6, 10, 15, 20, 25].forEach(y => {
+  const s = el('span', null, y === 0 ? 'Year 0' : String(y)); s.style.left = X(y) + '%';
+  if (y === SPAN) s.style.transform = 'translateX(-100%)';
+  axis.append(s);
+  const g = el('i', 'grid'); g.style.left = X(y) + '%'; loom.prepend(g);
+});
 ['e3', 'e1', 'e2', 'e4', 'e5', 'e6'].forEach(c => $('#keys').append(el('span', c, `<i></i>${AG[c]}`)));
 
-function show(i, sel) {
-  const s = LINE[i];
-  $('#nst').textContent = `${s.n} · ${AG[s.c]}`;
-  $('#nev').textContent = s.d;
-  bars.forEach((b, j) => b.classList.toggle('sel', !!sel && j === i));
+function show(ids, sel) {
+  const ss = ids.map(i => LINE[i]);
+  $('#nst').textContent = ss.length > 1 ? ss.map(s => s.n).join(' + ') : `${ss[0].n} · ${AG[ss[0].c]}`;
+  $('#nev').textContent = ss[ss.length - 1].d;
+  bars.forEach((b, j) => b.classList.toggle('sel', !!sel && ids.includes(j)));
 }
 function setT(t) {
-  t = Math.max(0, Math.min(SPAN, t));
-  scrub.value = Math.round(t * 10);
+  t = T = Math.max(0, Math.min(SPAN, t));
+  scrub.value = Math.round(X(t) * 10);
   hand.hidden = false;
-  hand.style.left = (t / SPAN * 100) + '%';
+  hand.style.left = X(t) + '%';
+  hand.firstElementChild.style.transform = X(t) > 88 ? 'translateX(-100%)' : X(t) < 6 ? 'none' : 'translateX(-50%)';
   const yr = Math.floor(t);
   $('#handyr').textContent = 'Year ' + yr;
   $('#nyr').textContent = 'Year ' + yr;
   rows.classList.add('on');
-  let live = -1;
+  const live = [];
   bars.forEach((b, j) => {
     const s = LINE[j], on = t >= s.a && t <= s.b;
     b.classList.toggle('live', on); b.classList.toggle('done', t > s.b);
-    if (on) live = j;
+    b.parentElement.classList.toggle('live', on);
+    if (on) live.push(j);
   });
-  if (live >= 0) show(live);
+  if (live.length) show(live);
   else if (t > 19.6) { $('#nst').textContent = 'Permanent resident'; $('#nev').textContent = 'Five years as a permanent resident before you can apply for citizenship.'; }
 }
 let playing = false, raf = 0, last = 0;
@@ -83,27 +99,30 @@ const play = $('#play');
 function tick(now) {
   if (!playing) return;
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
-  let t = +scrub.value / 10;
-  const speed = t > 6 && t < 18.6 ? 2.4 : t > 19.7 && t < 24.5 ? 3 : 0.45; // years per second; the long waits go quicker
+  let t = T;
+  const speed = t > 6 && t < 18.6 ? 2.6 : t > 19.7 && t < 24.5 ? 3 : 0.5; // years per second; the long waits go quicker
   t += dt * speed;
   if (t >= SPAN) { setT(SPAN); stop(); return; }
   setT(t);
-  scrub.dataset.t = t;
   raf = requestAnimationFrame(tick);
 }
 function start() {
-  if (+scrub.value >= SPAN * 10) scrub.value = 0;
-  playing = true; play.classList.add('on'); play.setAttribute('aria-label', 'Pause');
+  if (T >= SPAN) T = 0;
+  playing = true; play.classList.add('on'); play.classList.remove('hint'); play.setAttribute('aria-label', 'Pause');
   bars.forEach(b => b.classList.remove('sel'));
   last = performance.now(); raf = requestAnimationFrame(tick);
 }
 function stop() { playing = false; play.classList.remove('on'); play.setAttribute('aria-label', 'Play the 25 years'); cancelAnimationFrame(raf); }
 play.addEventListener('click', () => playing ? stop() : start());
-scrub.addEventListener('input', () => { stop(); setT(+scrub.value / 10); });
-if (!calm) {
-  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { setTimeout(start, 700); io.disconnect(); } }, { threshold: .4 });
-  io.observe(rows);
-}
+scrub.addEventListener('input', () => { stop(); setT(Y(+scrub.value / 10)); });
+
+/* where am I: a progress line under the bar, and the part name on small screens */
+const topbar = $('.top'), here = $('#here');
+const onScroll = () => { const h = document.documentElement; topbar.style.setProperty('--p', (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%'); };
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const parts = [...document.querySelectorAll('[data-part]')];
+const upd = () => { const y = scrollY + 80; let c = parts[0]; for (const p of parts) if (p.offsetTop <= y) c = p; if (here.textContent !== c.dataset.part) here.textContent = c.dataset.part; };
+addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
 
 /* cases */
 const CASES = [
@@ -130,7 +149,7 @@ const cstrip = $('#cstrip'), cview = $('#cview');
 let cidx = 15;
 const cbtn = CASES.map((k, i) => {
   const b = el('button', k.c); b.style.left = cx(k.y) + '%';
-  b.setAttribute('aria-label', `${k.n}, ${k.yl || k.y}`); b.setAttribute('aria-pressed', 'false');
+  b.setAttribute('aria-label', `${k.n}, ${k.yl || k.y}`); b.title = k.n; b.setAttribute('aria-pressed', 'false');
   b.addEventListener('click', () => pickCase(i));
   cstrip.append(b); return b;
 });
@@ -139,6 +158,9 @@ function pickCase(i) {
   cidx = i; const k = CASES[i];
   cbtn.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
   cview.className = 'cview ' + k.c;
+  const vis = cbtn.map((b, j) => j).filter(j => !cbtn[j].hidden);
+  $('#ccount').textContent = `${vis.indexOf(i) + 1} of ${vis.length}`;
+  $('#cprev').disabled = vis[0] === i; $('#cnext').disabled = vis[vis.length - 1] === i;
   cview.innerHTML = `<div><time>${k.yl || k.y}</time><h3>${k.n}</h3></div><div><span class="tag">${k.g}</span><p>${k.h}</p></div>`;
 }
 $('#ctabs').addEventListener('click', e => {
@@ -146,9 +168,26 @@ $('#ctabs').addEventListener('click', e => {
   const f = b.dataset.f, ok = k => f === 'all' || k.c === f;
   $('#ctabs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   CASES.forEach((k, i) => { cbtn[i].hidden = !ok(k); });
-  if (!ok(CASES[cidx])) pickCase(CASES.findIndex(ok));
+  pickCase(ok(CASES[cidx]) ? cidx : CASES.findIndex(ok));
+  lanes();
 });
 pickCase(cidx);
+// dots that sit closer than a fingertip are stacked into lanes, so every case can be tapped
+function lanes() {
+  const w = cstrip.clientWidth, ends = [];
+  let top = 0;
+  cbtn.forEach((b, i) => {
+    if (b.hidden) return;
+    const x = cx(CASES[i].y) / 100 * w;
+    let l = ends.findIndex(e => x - e >= 30);
+    if (l < 0) { l = ends.length; ends.push(x); } else ends[l] = x;
+    b.style.bottom = (-9 + l * 30) + 'px'; top = Math.max(top, l);
+  });
+  cstrip.style.height = (40 + top * 30) + 'px';
+}
+lanes(); addEventListener('resize', lanes);
+const step = d => { const vis = cbtn.map((b, j) => j).filter(j => !cbtn[j].hidden); const k = vis.indexOf(cidx) + d; if (k >= 0 && k < vis.length) pickCase(vis[k]); };
+$('#cprev').addEventListener('click', () => step(-1)); $('#cnext').addEventListener('click', () => step(1));
 
 /* what moved: dated rows */
 const EV = [
@@ -164,15 +203,21 @@ const t0 = Date.parse('2025-01-01'), t1 = Date.parse('2026-12-31');
 const ex = s => (Date.parse(s) - t0) / (t1 - t0) * 100;
 const ev = $('#ev'), tb = $('#evt tbody');
 const evb = EV.map((r, i) => {
-  const b = el('button', r.c); b.style.left = ex(r.x) + '%'; b.style.setProperty('--h', (r.c === 'e3' ? 46 : r.c === 'e2' ? 34 : 24) + 'px');
+  const b = el('button', r.c, i + 1); b.style.left = ex(r.x) + '%';
   b.setAttribute('aria-label', `${r.d}: ${r.s}`); b.setAttribute('aria-pressed', 'false');
   b.addEventListener('click', () => pickEv(i, true));
   ev.append(b);
-  const tr = el('tr', null, `<td>${r.d}</td><td>${r.w}</td><td><span class="st ${r.c}">${r.s}</span></td>`);
+  const tr = el('tr', r.c, `<td><span class="no">${i + 1}</span>${r.d}</td><td>${r.w}</td><td><span class="st ${r.c}">${r.s}</span></td>`);
   tr.addEventListener('click', () => pickEv(i));
   tb.append(tr); return [b, tr];
 });
 [['2025-01-01', 'Jan 2025'], ['2026-01-01', 'Jan 2026'], ['2026-12-31', 'Dec 2026']].forEach(([d, l], i) => { const s = el('span', 'yr', l); s.style.left = ex(d) + '%'; if (i === 0) s.style.transform = 'none'; if (i === 2) s.style.transform = 'translateX(-100%)'; ev.append(s); });
+// bars closer than their own width are pushed right, keeping their order
+function spread() {
+  const w = ev.clientWidth; let prev = -1e9;
+  evb.forEach(([b], i) => { const x = Math.max(ex(EV[i].x) / 100 * w, prev + 30); b.style.left = x + 'px'; prev = x; });
+}
+spread(); addEventListener('resize', spread);
 function pickEv(i, scroll) {
   evb.forEach(([b, tr], j) => { b.setAttribute('aria-pressed', j === i); tr.classList.toggle('sel', j === i); });
   if (scroll) evb[i][1].scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
@@ -237,3 +282,7 @@ $('#gq').addEventListener('input', e => {
   gitems.forEach(n => { const on = !q || n.dataset.k.includes(q); n.hidden = !on; any = any || on; });
   $('#gnone').hidden = any;
 });
+
+/* video carousel position on phones */
+const vids = $('.vids'), vcount = $('#vcount');
+vids.addEventListener('scroll', () => { const f = vids.querySelector('figure'); vcount.textContent = `${Math.round(vids.scrollLeft / (f.offsetWidth + 18)) + 1} of 3, swipe for more`; }, { passive: true });

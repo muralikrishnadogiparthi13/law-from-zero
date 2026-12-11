@@ -15,63 +15,58 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<div class="top"><a class="brand" href="#">Law, from zero <span>US immigration</span></a>
-<nav id="nav" aria-label="Sections"><a class="hl" href="#plan">The 12 weeks</a><a href="#p1">Constitution</a><a href="#p2">Immigration</a><a href="#p3">Students</a><a href="#p4">California</a><a href="#watch">Watch</a></nav>
+<div class="top"><a class="brand" href="#">Law, from zero <span id="here">US immigration</span></a>
+<nav id="nav" aria-label="Sections"><a class="hl" href="#plan">The 12 weeks</a><a href="#p1">Constitution</a><a href="#p2">Immigration</a><a href="#p3">Students</a><a href="#p4">California</a><a href="#watch">Watch</a><a href="#contents" class="sm">Everything on this page</a></nav>
 <button id="mb" class="ic mb" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <button id="th" class="ic" aria-label="Switch between light and dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></g><path class="moon" d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg></button>
 </div>
 
 <main id="main">
-<section class="w hero" aria-labelledby="t1">
+<section class="w hero" aria-labelledby="t1" data-part="US immigration">
  <header><h1 id="t1">Law, from zero: the US Constitution, immigration, and California</h1><p>One student's road from the I-20 to a US passport, and every agency that holds the file on the way.</p></header>
+ <div class="now"><button id="play" class="rnd hint" aria-label="Play the 25 years" title="Play the 25 years"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8 5.2v13.6L19 12z"/><path class="b" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+  <div><b id="nyr">Year 0</b><span id="nst">Press play, or tap a bar</span></div>
+  <p id="nev" aria-live="polite">An Indian student, EB-2, on the November 2026 Visa Bulletin. The years are one likely path, not a promise.</p></div>
  <div class="loom" id="loom">
   <div class="rows" id="rows"></div>
   <div class="hand" id="hand" hidden><b id="handyr">Year 0</b></div>
  </div>
  <div class="axis" id="axis" aria-hidden="true"></div>
- <input id="scrub" class="scrub" type="range" min="0" max="250" step="1" value="0" aria-label="Years since the I-20">
- <div class="now"><button id="play" class="rnd" aria-label="Play the 25 years" title="Play the 25 years"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8 5.2v13.6L19 12z"/><path class="b" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
-  <div><b id="nyr">Year 0</b><span id="nst">Press play, or point at a bar</span></div>
-  <p id="nev" aria-live="polite">An Indian student, EB-2, on the November 2026 Visa Bulletin. The years are one likely path, not a promise.</p></div>
+ <input id="scrub" class="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Years since the I-20">
  <div class="keys" id="keys"></div>
 </section>
 
 <section class="w intro">
  <p>This is a map of US law for someone who wants to practise student immigration in California. It shows <a href="#p0">where each rule lives</a>, <a href="#p3">the F-1 line from the I-20 to the green card</a>, <a href="#moved">six rules that moved in 2025 and 2026</a>, and <a href="#doors">five doors into the California bar</a>.</p>
  <div class="go"><a class="btn solid" href="#plan">Start the twelve weeks</a><a class="btn" href="#letter">Read the letter first</a>
- <details class="more"><summary class="btn">Everything on this page</summary><div>
-  <b>Before you start</b><a href="#letter">A letter</a><a href="#watchv">Three short videos</a>
-  <b>0. The one idea</b><a href="#p0">Immigration is federal, your life is state</a><a href="#map">The layer map</a><a href="#thumb">Three rules for the arrow</a>
-  <b>1. The US Constitution</b><a href="#shape">The shape of it</a><a href="#six">Six clauses that run immigration law</a><a href="#cases">Sixteen cases that built the frame</a><a href="#read1">Where to read it</a>
-  <b>2. Federal immigration law</b><a href="#stack">One statute, six agencies</a><a href="#who">Who touches a student's file</a><a href="#ladder">The ladder a case climbs</a><a href="#ten">Ten words that carry the field</a>
-  <b>3. Students</b><a href="#line">The F-1 line, station by station</a><a href="#moved">What moved in 2025 and 2026</a><a href="#shelf">The student-visa shelf</a>
-  <b>4. California</b><a href="#calaws">The laws you need by name</a><a href="#doors">Five doors into the bar</a><a href="#gates">The two gates</a><a href="#which">Which door for you</a><a href="#orgs">Where the work happens</a>
-  <b>5 to 9</b><a href="#plan">The twelve-week plan</a><a href="#books">The bookshelf</a><a href="#howread">How to read a case and a statute</a><a href="#people">People and places</a><a href="#gloss">Glossary</a><a href="#watch">The watch list</a>
- </div></details></div>
+ <details class="more" id="contents"><summary class="btn">Everything on this page</summary><div>
+  <div class="grp"><b>Before you start</b><a href="#letter">A letter</a></div>
+  <div class="grp"><b>0. The one idea</b><a href="#p0">Immigration is federal, your life is state</a><a href="#map">The layer map</a><a href="#thumb">Three rules for the arrow</a></div>
+  <div class="grp"><b>1. The US Constitution</b><a href="#shape">The shape of it</a><a href="#six">Six clauses that run immigration law</a><a href="#cases">Sixteen cases that built the frame</a><a href="#read1">Where to read it</a></div>
+  <div class="grp"><b>2. Federal immigration law</b><a href="#stack">One statute, six agencies</a><a href="#who">Who touches a student's file</a><a href="#ladder">The ladder a case climbs</a><a href="#ten">Ten words that carry the field</a></div>
+  <div class="grp"><b>3. Students</b><a href="#line">The F-1 line, station by station</a><a href="#moved">What moved in 2025 and 2026</a><a href="#shelf">The student-visa shelf</a></div>
+  <div class="grp"><b>4. California</b><a href="#calaws">The laws you need by name</a><a href="#doors">Five doors into the bar</a><a href="#gates">The two gates</a><a href="#which">Which door for you</a><a href="#orgs">Where the work happens</a></div>
+  <div class="grp"><b>5 to 9</b><a href="#watchv">Three short videos</a><a href="#plan">The twelve-week plan</a><a href="#books">The bookshelf</a><a href="#howread">How to read a case and a statute</a><a href="#people">People and places</a><a href="#gloss">Glossary</a><a href="#watch">The watch list</a></div>
+  </div></details></div>
 </section>
 
 <section class="w sec" id="letter"><span class="eyebrow">Before you start</span>
 <div class="letter">
 <p>You said you want to do law in California, and that the part you actually care about is immigration, mostly for students. Good. That is a narrow enough target to aim at, and wide enough to make a career out of.</p>
+<details class="fold"><summary>Read the whole letter</summary>
 <p>I put this together the way I would have wanted it when I started reading for UPSC. Not a syllabus. A map, with an order, with opinions. Where I say "skip this for now", I mean it. You can come back later.</p>
 <p><b>One.</b> US law has layers, and almost every confusion a beginner has is a layer confusion. The first diagram here is the one I want you to be able to redraw from memory in two weeks.</p>
 <p><b>Two.</b> Immigration law changed more in 2025 and 2026 than in the ten years before. Some rules here were made, challenged and struck down within months. I have put a date next to anything that moved. Before you quote any of it, check the date and check the source.</p>
 <p><b>Three.</b> Read primary sources early. Not summaries of the Constitution, the Constitution. Not a blog about OPT, the DHS page about OPT. It is slower in week one and much faster by week six.</p>
+</details>
 <p>Take the twelve weeks seriously. Then call me.</p>
 <p class="sig">Murali</p>
 </div></section>
 
-<section class="w sec" id="watchv"><header><h2>Three short videos, if you want the outline first</h2><p>Each one is under two minutes, made to be watched on a phone. Then read the page.</p></header>
-<div class="vids">
- <figure><video controls preload="none" playsinline poster="media/poster-1.jpg" src="media/video-1.mp4"></video><figcaption><b>1. Where law lives</b><span>The five layers, and the arrow between Washington and Sacramento</span></figcaption></figure>
- <figure><video controls preload="none" playsinline poster="media/poster-2.jpg" src="media/video-2.mp4"></video><figcaption><b>2. The F-1 line</b><span>From the I-20 to the green card, station by station</span></figcaption></figure>
- <figure><video controls preload="none" playsinline poster="media/poster-3.jpg" src="media/video-3.mp4"></video><figcaption><b>3. Five doors to the California bar</b><span>Which route, what it costs, and the two gates after</span></figcaption></figure>
-</div>
-<p class="k" style="margin-top:20px">The same material as a phone-shaped PDF, 62 pages: <a href="media/law-from-zero.pdf" download>download it</a>.</p>
-</section>
+
 
 <!-- PART 0 -->
-<div class="w part" id="p0"><div><span>Part 0 · The one idea</span><p class="idea">Immigration law is <i>federal</i>. Your life is <em>state</em>.</p></div>
+<div class="w part" id="p0" data-part="Part 0 · The one idea"><div><span>Part 0 · The one idea</span><p class="idea">Immigration law is <i>federal</i>. Your life is <em>state</em>.</p></div>
 <div><p>Who gets a visa, who can work, who gets deported: Washington decides. Tuition, a driving licence, whether campus police talk to ICE, whether you can get a law licence: Sacramento decides.</p><p>People who only read federal law cannot explain why an undocumented student pays in-state fees at UC Davis. People who only read California law cannot explain why the state could not stop a visa revocation in April 2025. You need both columns, and the arrow between them.</p></div></div>
 
 <section class="w sec" id="map"><header><h2>The layer map</h2><p>Read down a column to go from principle to practice. Read across a row to see the state version of the same thing. When a California rule touches immigration, ask first: is this a row Congress has already occupied?</p></header>
@@ -92,7 +87,7 @@
 </section>
 
 <!-- PART 1 -->
-<div class="w part" id="p1"><div><span>Part 1 · The US Constitution</span><h2>Short document. Read all of it.</h2></div>
+<div class="w part" id="p1" data-part="Part 1 · Constitution"><div><span>Part 1 · The US Constitution</span><h2>Short document. Read all of it.</h2></div>
 <div><p>About 7,500 words with the amendments. You can read it in an evening, then again with the annotations, slowly, over two weeks.</p><p>The word "immigration" is not in it. What it gives you is the frame: who has the power (Congress and the President), what limits that power (due process, equal protection), and who referees (the courts). Every immigration case is an argument inside that frame.</p></div></div>
 
 <section class="w sec" id="shape"><header><h2>The shape of it</h2></header>
@@ -125,6 +120,7 @@
 <section class="w sec" id="cases"><header><h2>Sixteen cases that built the frame</h2><p>Read the Oyez summary first, then the opinion. One case a day is enough. The holding is one sentence; the reasoning is what you are reading for. Press a dot.</p></header>
 <div class="tabs" id="ctabs" role="group" aria-label="Filter cases"><button aria-pressed="true" data-f="all">All 16</button><button aria-pressed="false" data-f="e2">Power to exclude</button><button aria-pressed="false" data-f="e3">Rights of the person</button><button aria-pressed="false" data-f="e1">Federal against state</button><button aria-pressed="false" data-f="e4">Since 2025</button></div>
 <div class="cstrip" id="cstrip" role="group" aria-label="Cases by year"></div>
+<div class="cnav"><button id="cprev" aria-label="Earlier case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="ccount"></span><button id="cnext" aria-label="Later case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="cview" id="cview" aria-live="polite"></div>
 <p class="k" style="margin-top:18px">Summaries: <a href="https://www.oyez.org">oyez.org</a> and <a href="https://www.scotusblog.com">scotusblog.com</a>. CRS briefs on <i>CASA</i> and <i>Barbara</i>: <a href="https://www.congress.gov/crs-products">congress.gov/crs-products</a>.</p>
 </section>
@@ -142,7 +138,7 @@
 </section>
 
 <!-- PART 2 -->
-<div class="w part" id="p2"><div><span>Part 2 · Federal immigration law</span><h2>One statute, one set of rules, six agencies.</h2></div>
+<div class="w part" id="p2" data-part="Part 2 · Federal law"><div><span>Part 2 · Federal immigration law</span><h2>One statute, one set of rules, six agencies.</h2></div>
 <div><p>The Immigration and Nationality Act of 1952, patched hundreds of times since, is the statute. Everything else is somebody applying it.</p></div></div>
 
 <section class="w sec" id="stack"><header><h2>Four places the rules live</h2></header>
@@ -165,7 +161,7 @@
 </div>
 </section>
 
-<section class="w sec" id="ladder"><header><h2>The ladder a case climbs</h2><p>A person climbs the right side. A rule is attacked on the left.</p></header>
+<section class="w sec" id="ladder"><header><h2>The ladder a case climbs</h2><p>A person climbs the right side, rung by rung. A rule is attacked on the left, in a district court.</p></header>
 <div class="ladder">
  <div class="top1"><h4>US Supreme Court</h4><p>3 to 6 immigration cases a year</p></div>
  <div class="dc"><h4>District court</h4><p>Habeas, APA suits, rule challenges. A real judge with life tenure.</p><span class="died">The D/S rule died here, 16 Nov 2026.</span></div>
@@ -192,7 +188,7 @@
 </section>
 
 <!-- PART 3 -->
-<div class="w part" id="p3"><div><span>Part 3 · Students</span><h2>The F-1 journey, station by station</h2></div>
+<div class="w part" id="p3" data-part="Part 3 · Students"><div><span>Part 3 · Students</span><h2>The F-1 journey, station by station</h2></div>
 <div><p>This is the line you will spend your career on. Learn every station, what document moves you to the next one, and which agency holds the signal.</p><p>Three student visas exist. F-1 is academic study and is 90 percent of what you will see. J-1 is exchange visitors, with a two-year home-return rule for some. M-1 is vocational. The line below is F-1.</p></div></div>
 
 <section class="w sec" id="line"><header><h2>The F-1 line</h2><p>Eleven stations, and one branch line for people who can skip the employer. Each station has a form number. Learn the form numbers; practitioners speak in them. The colour is the agency that holds the file.</p></header>
@@ -236,7 +232,7 @@
 </section>
 
 <!-- PART 4 -->
-<div class="w part" id="p4"><div><span>Part 4 · California</span><h2>What the state actually controls</h2></div>
+<div class="w part" id="p4" data-part="Part 4 · California"><div><span>Part 4 · California</span><h2>What the state actually controls</h2></div>
 <div><p>California cannot issue a visa. It can decide whether a student without one pays resident tuition, gets state aid, drives, or becomes a lawyer. It has said yes to all four.</p><p>The California Constitution sits on top. Under it are 29 subject codes. A bill is called AB (Assembly) or SB (Senate) plus a number while it moves; once signed it becomes sections of a code. "AB 540" is the bill name; the law is Education Code section 68130.5. Search both at <a href="https://leginfo.legislature.ca.gov">leginfo</a>.</p></div></div>
 
 <section class="w sec" id="calaws"><header><h2>The laws you need by name</h2></header>
@@ -267,7 +263,7 @@
  <div><b class="n">Then</b><h4>Licence</h4><p>No lawful status needed. <i>In re Garcia</i>, 2014.</p></div>
 </div>
 <h3 style="margin-top:40px">Pass rates, first-time takers</h3>
-<div class="stats">
+<div class="stats pass">
  <div><b>69.7%</b><span>July 2025 (everyone: 54.8%)</span></div>
  <div><b>43.9%</b><span>February 2026 (everyone: 30.8%)</span></div>
  <div><b>64.7%</b><span>July 2026 (everyone: 48.3%). Lowest July in five years.</span></div>
@@ -276,7 +272,7 @@
 <p class="k"><a href="https://www.calbar.ca.gov/news/state-bar-announces-july-2026-bar-exam-results">July 2026 results</a> · <a href="https://www.auditor.ca.gov/reports/2025-051/">State Auditor report</a></p>
 </section>
 
-<section class="w sec" id="which"><header><h2>Which door for you</h2><p>My opinion. You can disagree.</p></header>
+<section class="w sec cont" id="which"><header><h2>Which door for you</h2><p>My opinion. You can disagree.</p></header>
 <div class="words">
  <div><h4>No law degree yet</h4><p>The ABA JD opens the most rooms. It is also the expensive one: an F-1, three years, and tuition from about $70,000 at Berkeley (non-resident, 2026-27) to about $86,500 at USC (2025-26). Scholarships exist and immigration-focused schools give them. The LSAT is still the default; the GRE is accepted at many schools. Check each school.</p></div>
  <div><h4>An LLB in India first</h4><p>The foreign degree door is faster and cheaper. One year of LLM at an ABA school with at least 12 units in bar-tested subjects, then the exam. Firms know the JD; many treat an LLM as second-tier. For immigration practice, full of small firms and non-profits, that matters less than in corporate law.</p></div>
@@ -299,8 +295,18 @@
 </ol>
 </section>
 
+<section class="w sec" id="watchv"><header><h2>Watch the outline, then start</h2><p>Three videos, each under two minutes, made for a phone. They cover the layers, the F-1 line and the five doors.</p></header>
+<div class="vids">
+ <figure><video controls preload="none" playsinline poster="media/poster-1.jpg" src="media/video-1.mp4"></video><figcaption><b>1. Where law lives</b><span>The five layers, and the arrow between Washington and Sacramento</span></figcaption></figure>
+ <figure><video controls preload="none" playsinline poster="media/poster-2.jpg" src="media/video-2.mp4"></video><figcaption><b>2. The F-1 line</b><span>From the I-20 to the green card, station by station</span></figcaption></figure>
+ <figure><video controls preload="none" playsinline poster="media/poster-3.jpg" src="media/video-3.mp4"></video><figcaption><b>3. Five doors to the California bar</b><span>Which route, what it costs, and the two gates after</span></figcaption></figure>
+</div>
+<p class="k vcount" id="vcount" aria-hidden="true">1 of 3, swipe for more</p>
+<p class="k" style="margin-top:20px">The same material as a phone-shaped PDF, 62 pages: <a href="media/law-from-zero.pdf" download>download it</a>.</p>
+</section>
+
 <!-- PART 5 -->
-<div class="w part" id="plan"><div><span>Part 5 · The plan</span><h2>Twelve weeks, about an hour a day</h2></div>
+<div class="w part" id="plan" data-part="Part 5 · The plan"><div><span>Part 5 · The plan</span><h2>Twelve weeks, about an hour a day</h2></div>
 <div><p>Six hours a week. Not more. The goal is to finish, not to be heroic in week one and gone by week three. Tick a week when it is done; this browser remembers.</p></div></div>
 <section class="w sec">
 <div class="prog"><div class="pb"><i id="pbar"></i></div><span id="ptxt">0 of 12 weeks done</span></div>
@@ -308,7 +314,7 @@
 </section>
 
 <!-- PART 6 -->
-<div class="w part" id="books"><div><span>Part 6 · The bookshelf</span><h2>Free first. Buy one book, later.</h2></div>
+<div class="w part" id="books" data-part="Part 6 · Books"><div><span>Part 6 · The bookshelf</span><h2>Free first. Buy one book, later.</h2></div>
 <div><p>Everything in the twelve weeks is free. Books come after, when you know which part of the field you like. Editions matter in this subject; an old immigration book is worse than none.</p></div></div>
 <section class="w sec"><header><h3>Buy one of these, after week 12</h3></header>
 <ol class="books">
@@ -330,7 +336,7 @@
 </section>
 
 <!-- PART 7 -->
-<div class="w part" id="howread"><div><span>Part 7 · How to read</span><h2>A case in five lines. A statute in four moves.</h2></div>
+<div class="w part" id="howread" data-part="Part 7 · How to read"><div><span>Part 7 · How to read</span><h2>A case in five lines. A statute in four moves.</h2></div>
 <div><p>American law students "brief" a case. Do it in a notebook for every case in part 1. Five lines, no more. Then one extra line: why does this case matter for a student in California in 2026? If you cannot answer, read it again.</p></div></div>
 <section class="w sec">
 <ol class="firac">
@@ -354,7 +360,7 @@
 </section>
 
 <!-- PART 8 -->
-<div class="w part" id="people"><div><span>Part 8 · People and places</span><h2>Who to learn from</h2></div>
+<div class="w part" id="people" data-part="Part 8 · People"><div><span>Part 8 · People and places</span><h2>Who to learn from</h2></div>
 <div><p>A short list, on purpose. Follow these before you follow anyone with a ring light.</p></div></div>
 <section class="w sec">
 <div class="words">
@@ -370,7 +376,7 @@
 </section>
 
 <!-- PART 9 -->
-<div class="w part" id="gloss"><div><span>Part 9 · Glossary</span><h2>Forms and letters you will hear</h2></div>
+<div class="w part" id="gloss" data-part="Part 9 · Glossary"><div><span>Part 9 · Glossary</span><h2>Forms and letters you will hear</h2></div>
 <div><p>Practitioners speak in form numbers. Type one to find it.</p></div></div>
 <section class="w sec">
 <label class="gsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="gq" type="search" placeholder="I-20, OPT, PERM…" aria-label="Search the glossary" autocomplete="off"></label>
@@ -378,7 +384,7 @@
 <p class="k" id="gnone" hidden>Nothing matches. Try a form number without the dash.</p>
 </section>
 
-<section class="w sec" id="watch"><header><span class="eyebrow">The watch list</span><h2>Five things that may change this page</h2><p>Check these before you rely on parts 3 and 4. If any has moved, the reasoning still holds; only the status tags change.</p></header>
+<section class="w sec" id="watch" data-part="The watch list"><header><span class="eyebrow">The watch list</span><h2>Five things that may change this page</h2><p>Check these before you rely on parts 3 and 4. If any has moved, the reasoning still holds; only the status tags change.</p></header>
 <ol class="watch">
  <li><div><h4>The D/S appeal</h4><p>The fixed-period rule was vacated on 16 Nov 2026. The government may appeal to the First Circuit. If it wins, students get four fixed years again.</p></div></li>
  <li><div><h4>The OPT fee</h4><p>Proposed 8 Oct 2026, comments closed 9 Nov 2026. A final rule would be the biggest change to student work in twenty years.</p></div></li>
